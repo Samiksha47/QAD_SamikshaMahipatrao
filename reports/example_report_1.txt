@@ -1,0 +1,18 @@
+Title: SQL Injection in /api/search endpoint
+Severity: CRITICAL
+CVSS Score: 9.1
+Asset: Staging Environment
+Evidence:
+  - Payload used: ' OR 1=1 --
+  - Database returned all rows instead of filtered results
+
+Description:
+  The /api/search endpoint concatenates user input directly into SQL queries without proper parameterization.
+
+Suggested Remediation:
+  - Use parameterized queries or ORM query binding.
+  - Validate and sanitize user input.
+  - Add unit tests to verify injection prevention.
+
+References:
+  - OWASP SQL Injection Prevention Cheat Sheet: https://owasp.org/www-community/attacks/SQL_Injection

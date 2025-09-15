@@ -1,0 +1,20 @@
+Title: Outdated Base Image in Dockerfile
+Severity: HIGH
+CVSS Score: 7.8
+Asset: Production Container Image
+Evidence:
+  - Dockerfile uses: python:3.9.0-slim
+  - Known vulnerabilities: Multiple CVEs in python:3.9.0
+  - Source: https://nvd.nist.gov/vuln/detail/CVE-2021-3177
+
+Description:
+  The Docker container uses an outdated base image with known vulnerabilities, which can be exploited at runtime.
+
+Suggested Remediation:
+  - Update base image to latest patched version (e.g., python:3.9.18-slim)
+  - Integrate container scanning in CI/CD (e.g., Trivy, Clair)
+  - Rebuild and redeploy images regularly.
+
+References:
+  - OWASP Container Security: https://owasp.org/www-project-container-security/
+  - Trivy: https://aquasecurity.github.io/trivy/

@@ -1,0 +1,19 @@
+Title: Hardcoded API Key Found in Source Code
+Severity: CRITICAL
+CVSS Score: 9.0
+Asset: Development Branch
+Evidence:
+  - File: config.js
+  - Line: 12
+  - Key: "API_KEY=abcd1234secret"
+
+Description:
+  The repository contains a hardcoded API key, which can be exploited if leaked or pushed to public repos.
+
+Suggested Remediation:
+  - Remove hardcoded secrets from code.
+  - Use environment variables or secret managers.
+  - Add secret scanning in CI/CD pipeline (e.g., TruffleHog, GitHub Secret Scanning).
+
+References:
+  - OWASP Secrets Management: https://owasp.org/www-project-cheat-sheets/cheatsheets/Secrets_Management_Cheat_Sheet.html

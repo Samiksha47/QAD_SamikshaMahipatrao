@@ -1,0 +1,19 @@
+Title: Reflected XSS in /login endpoint
+Severity: HIGH
+CVSS Score: 7.4
+Asset: Staging Environment
+Evidence:
+  - Payload used: <script>alert("XSS")</script>
+  - Browser executed script in response page
+
+Description:
+  The /login endpoint reflects user input directly in the response page without proper encoding, leading to potential Cross-Site Scripting attacks.
+
+Suggested Remediation:
+  - Encode user input before rendering in HTML.
+  - Use frameworks that auto-escape output.
+  - Add automated DAST tests for all user input endpoints.
+
+References:
+  - OWASP XSS Prevention Cheat Sheet: https://owasp.org/www-community/attacks/xss/
+  - OWASP Testing Guide: https://owasp.org/www-project-web-security-testing-guide/

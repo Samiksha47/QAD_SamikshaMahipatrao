@@ -1,0 +1,21 @@
+Title: Vulnerable NPM Package: lodash
+Severity: HIGH
+CVSS Score: 7.5
+Asset: Production Build
+Evidence:
+  - Package: lodash
+  - Version: 4.17.15
+  - Known Vulnerabilities: Prototype Pollution
+  - Source: https://snyk.io/vuln/SNYK-JS-LODASH-567746
+
+Description:
+  The project uses an outdated version of lodash which contains known prototype pollution vulnerabilities.
+
+Suggested Remediation:
+  - Upgrade lodash to the latest patched version (>= 4.17.21)
+  - Run dependency scanning regularly to prevent outdated libraries.
+  - Integrate SCA tools (e.g., Snyk, Trivy) in CI/CD pipeline.
+
+References:
+  - OWASP Dependency-Check: https://owasp.org/www-project-dependency-check/
+  - Snyk Vulnerability Database: https://snyk.io/vuln
